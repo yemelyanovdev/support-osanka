@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Support — osanka.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Inter:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #121214;
+      --bg-2:      #18181c;
+      --lime:      #CCFF00;
+      --coral:     #FF7F50;
+      --text:      #e8e8e4;
+      --muted:     #7a7a80;
+      --border:    rgba(255,255,255,0.07);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Inter', system-ui, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* ── AMBIENT ── */
+    .glow {
+      position: fixed;
+      border-radius: 50%;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .glow-lime {
+      top: -220px; right: -160px;
+      width: 520px; height: 520px;
+      background: radial-gradient(circle, rgba(204,255,0,0.045) 0%, transparent 70%);
+    }
+    .glow-coral {
+      bottom: -160px; left: -110px;
+      width: 420px; height: 420px;
+      background: radial-gradient(circle, rgba(255,127,80,0.045) 0%, transparent 70%);
+    }
+
+    /* ── LAYOUT ── */
+    .wrap { max-width: 720px; margin: 0 auto; padding: 0 24px; position: relative; z-index: 1; }
+
+    /* ── HEADER ── */
+    header { padding-top: 40px; }
+    header .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 22px;
+      font-weight: 400;
+      color: var(--text);
+      letter-spacing: -0.01em;
+      text-decoration: none;
+    }
+    .logo span { color: var(--lime); }
+
+    /* Language switcher */
+    .lang-toggle {
+      display: flex;
+      gap: 2px;
+      background: rgba(255,255,255,0.05);
+      border-radius: 100px;
+      padding: 3px;
+    }
+    .lang-btn {
+      background: none;
+      border: none;
+      color: var(--muted);
+      font-family: 'Inter', sans-serif;
+      font-size: 12px;
+      font-weight: 500;
+      letter-spacing: 0.08em;
+      padding: 5px 12px;
+      border-radius: 100px;
+      cursor: pointer;
+      transition: color 0.2s, background 0.2s;
+    }
+    .lang-btn.active {
+      background: var(--lime);
+      color: var(--bg);
+    }
+    .lang-btn:not(.active):hover { color: var(--text); }
+
+    /* ── HERO ── */
+    .hero { padding: 80px 0 64px; }
+    .hero-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--coral);
+      margin-bottom: 20px;
+    }
+    .hero h1 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: clamp(36px, 6vw, 56px);
+      font-weight: 300;
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+      margin-bottom: 20px;
+    }
+    .hero h1 em { font-style: italic; color: var(--lime); }
+    .hero p {
+      font-size: 17px;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 480px;
+      line-height: 1.7;
+    }
+
+    /* ── DIVIDER ── */
+    hr { border: none; border-top: 1px solid var(--border); }
+
+    /* ── SECTION ── */
+    .section { padding: 64px 0; }
+    .section-label {
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--lime);
+      margin-bottom: 40px;
+    }
+
+    /* ── FAQ ── */
+    .faq-list { list-style: none; }
+    .faq-item { border-top: 1px solid var(--border); }
+    .faq-item:last-child { border-bottom: 1px solid var(--border); }
+
+    .faq-q {
+      width: 100%;
+      background: none;
+      border: none;
+      color: var(--text);
+      font-family: 'Inter', sans-serif;
+      font-size: 16px;
+      font-weight: 400;
+      text-align: left;
+      padding: 22px 0;
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      line-height: 1.4;
+      transition: color 0.2s;
+    }
+    .faq-q:hover { color: var(--lime); }
+
+    .faq-icon {
+      flex-shrink: 0;
+      width: 20px; height: 20px;
+      position: relative;
+      opacity: 0.4;
+      transition: opacity 0.2s;
+    }
+    .faq-icon::before, .faq-icon::after {
+      content: '';
+      position: absolute;
+      background: currentColor;
+      border-radius: 1px;
+    }
+    .faq-icon::before {
+      width: 12px; height: 1.5px;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+    }
+    .faq-icon::after {
+      width: 1.5px; height: 12px;
+      top: 50%; left: 50%;
+      transform: translate(-50%,-50%);
+      transition: opacity 0.25s, transform 0.25s;
+    }
+    .faq-q[aria-expanded="true"] .faq-icon { opacity: 1; color: var(--lime); }
+    .faq-q[aria-expanded="true"] .faq-icon::after {
+      opacity: 0;
+      transform: translate(-50%,-50%) rotate(90deg);
+    }
+
+    .faq-answer {
+      overflow: hidden;
+      max-height: 0;
+      transition: max-height 0.35s cubic-bezier(0.4,0,0.2,1);
+    }
+    .faq-answer-inner {
+      padding-bottom: 24px;
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.75;
+      max-width: 580px;
+    }
+    .faq-answer-inner a {
+      color: var(--coral);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(255,127,80,0.3);
+      transition: border-color 0.2s;
+    }
+    .faq-answer-inner a:hover { border-color: var(--coral); }
+
+    /* ── CONTACT ── */
+    .contact-card {
+      background: var(--bg-2);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+    .contact-card h2 {
+      font-family: 'Fraunces', Georgia, serif;
+      font-size: 28px;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      line-height: 1.2;
+    }
+    .contact-card p {
+      font-size: 15px;
+      color: var(--muted);
+      font-weight: 300;
+      line-height: 1.7;
+      max-width: 440px;
+    }
+    .contact-btn {
+      display: inline-flex;
+      align-items: center;
+      margin-top: 8px;
+      color: var(--bg);
+      background: var(--lime);
+      font-size: 14px;
+      font-weight: 500;
+      text-decoration: none;
+      padding: 12px 22px;
+      border-radius: 100px;
+      transition: opacity 0.2s, transform 0.2s;
+      align-self: flex-start;
+    }
+    .contact-btn:hover { opacity: 0.88; transform: translateY(-1px); }
+
+    /* ── FOOTER ── */
+    footer { padding: 32px 0 48px; }
+    footer .wrap {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    footer p { font-size: 13px; color: var(--muted); font-weight: 300; }
+    footer a {
+      font-size: 13px;
+      color: var(--muted);
+      text-decoration: none;
+      transition: color 0.2s;
+    }
+    footer a:hover { color: var(--text); }
+
+    @media (max-width: 480px) {
+      .contact-card { padding: 28px 24px; }
+      footer .wrap { flex-direction: column; align-items: flex-start; gap: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="glow glow-lime"></div>
+  <div class="glow glow-coral"></div>
+
+  <header>
+    <div class="wrap">
+      <a class="logo" href="#">osanka<span>.</span></a>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="ru">RU</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO -->
+    <div class="wrap">
+      <div class="hero">
+        <p class="hero-label" data-i18n="hero-label">Support</p>
+        <h1 data-i18n="hero-h1">How can we<br><em>help you?</em></h1>
+        <p data-i18n="hero-p">Answers to common questions about osanka. — and a way to reach us if you need something more.</p>
+      </div>
+    </div>
+
+    <div class="wrap"><hr></div>
+
+    <!-- FAQ -->
+    <div class="wrap">
+      <div class="section">
+        <p class="section-label" data-i18n="faq-label">Frequently asked</p>
+        <ul class="faq-list" id="faq">
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a1">
+              <span data-i18n="q1">I am not receiving any notifications</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a1" role="region">
+              <div class="faq-answer-inner" data-i18n="a1">
+                First, make sure notifications are enabled for osanka. in your iPhone Settings — go to Settings → osanka. → Notifications and confirm that Allow Notifications is on. Also check that your active hours in the app cover the current time of day. If you have Do Not Disturb or Focus modes enabled, those may silence reminders as well.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a2">
+              <span data-i18n="q2">How do I change how often reminders appear?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a2" role="region">
+              <div class="faq-answer-inner" data-i18n="a2">
+                Open the app and tap the settings icon. Use the interval slider to set how frequently reminders arrive — anywhere from once a minute to once every 90 minutes. The change takes effect immediately.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a3">
+              <span data-i18n="q3">Can I limit reminders to certain hours of the day?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a3" role="region">
+              <div class="faq-answer-inner" data-i18n="a3">
+                Yes. In Settings you will find an active hours range selector. Drag the two handles to set the window during which osanka. is allowed to send reminders. Outside that window, the app stays completely silent.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a4">
+              <span data-i18n="q4">What is the breathing session?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a4" role="region">
+              <div class="faq-answer-inner" data-i18n="a4">
+                When a reminder arrives, you can begin a guided breathing exercise. A soft ambient aura expands and contracts to guide your pace. You can choose 2, 3, or 4 breath cycles — each takes under a minute. After the last cycle, the session closes on its own. You are also free to dismiss the reminder and skip the session entirely.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a5">
+              <span data-i18n="q5">How do I snooze a reminder?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a5" role="region">
+              <div class="faq-answer-inner" data-i18n="a5">
+                Pull down the notification to expand it, then tap Snooze. The reminder will return a few minutes later — so you can finish what you are doing without losing the nudge entirely.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a6">
+              <span data-i18n="q6">How do widgets work?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a6" role="region">
+              <div class="faq-answer-inner" data-i18n="a6">
+                osanka. offers a home screen widget and lock screen widgets. To add one, long-press your home screen or lock screen, tap the + button, and search for osanka. The widget shows your current reminder state at a glance and can serve as a quiet visual cue even between notifications.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a7">
+              <span data-i18n="q7">What is Live Activity and Dynamic Island support?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a7" role="region">
+              <div class="faq-answer-inner" data-i18n="a7">
+                On supported iPhones, osanka. can show a Live Activity on your lock screen and in the Dynamic Island when a breathing session is in progress. This lets you follow your breath without keeping the app open. Live Activities require iOS 16.1 or later; Dynamic Island is available on iPhone 14 Pro and newer.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a8">
+              <span data-i18n="q8">What iOS version does osanka. require?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a8" role="region">
+              <div class="faq-answer-inner" data-i18n="a8">
+                osanka. requires iOS 17 or later. If you are on an older version of iOS, updating your iPhone to iOS 17 will allow you to install and use the app.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a9">
+              <span data-i18n="q9">Does osanka. collect any personal data?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a9" role="region">
+              <div class="faq-answer-inner" data-i18n="a9">
+                osanka. does not collect, store, or share any personal information. All settings remain on your device. For full details, please read our <a href="https://privacy.osanka.app" target="_blank">Privacy Policy</a>.
+              </div>
+            </div>
+          </li>
+
+          <li class="faq-item">
+            <button class="faq-q" aria-expanded="false" aria-controls="a10">
+              <span data-i18n="q10">How do I cancel my Pro subscription?</span>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-answer" id="a10" role="region">
+              <div class="faq-answer-inner" data-i18n="a10">
+                Subscriptions are managed through Apple. To cancel, open the Settings app on your iPhone, tap your name at the top, then Subscriptions. Find osanka. Pro and tap Cancel Subscription. You will retain access until the end of the current billing period.
+              </div>
+            </div>
+          </li>
+
+        </ul>
+      </div>
+    </div>
+
+    <div class="wrap"><hr></div>
+
+    <!-- CONTACT -->
+    <div class="wrap">
+      <div class="section">
+        <p class="section-label" data-i18n="contact-label">Contact</p>
+        <div class="contact-card">
+          <h2 data-i18n="contact-h2">Still have a question?</h2>
+          <p data-i18n="contact-p">If you did not find what you were looking for above, write to us. We read every message and reply as soon as we can.</p>
+          <a class="contact-btn" href="mailto:support@osanka.app">support@osanka.app</a>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="wrap"><hr></div>
+
+  <footer>
+    <div class="wrap">
+      <p>© 2026 Vyacheslav Yemelyanov — osanka.</p>
+      <a href="https://privacy.osanka.app" target="_blank" data-i18n="privacy-link">Privacy Policy</a>
+    </div>
+  </footer>
+
+  <script>
+    // ── TRANSLATIONS ──
+    const t = {
+      en: {
+        'hero-label':     'Support',
+        'hero-h1':        'How can we<br><em>help you?</em>',
+        'hero-p':         'Answers to common questions about osanka. — and a way to reach us if you need something more.',
+        'faq-label':      'Frequently asked',
+        'q1':  'I am not receiving any notifications',
+        'a1':  'First, make sure notifications are enabled for osanka. in your iPhone Settings — go to Settings → osanka. → Notifications and confirm that Allow Notifications is on. Also check that your active hours in the app cover the current time of day. If you have Do Not Disturb or Focus modes enabled, those may silence reminders as well.',
+        'q2':  'How do I change how often reminders appear?',
+        'a2':  'Open the app and tap the settings icon. Use the interval slider to set how frequently reminders arrive — anywhere from once a minute to once every 90 minutes. The change takes effect immediately.',
+        'q3':  'Can I limit reminders to certain hours of the day?',
+        'a3':  'Yes. In Settings you will find an active hours range selector. Drag the two handles to set the window during which osanka. is allowed to send reminders. Outside that window, the app stays completely silent.',
+        'q4':  'What is the breathing session?',
+        'a4':  'When a reminder arrives, you can begin a guided breathing exercise. A soft ambient aura expands and contracts to guide your pace. You can choose 2, 3, or 4 breath cycles — each takes under a minute. After the last cycle, the session closes on its own. You are also free to dismiss the reminder and skip the session entirely.',
+        'q5':  'How do I snooze a reminder?',
+        'a5':  'Pull down the notification to expand it, then tap Snooze. The reminder will return a few minutes later — so you can finish what you are doing without losing the nudge entirely.',
+        'q6':  'How do widgets work?',
+        'a6':  'osanka. offers a home screen widget and lock screen widgets. To add one, long-press your home screen or lock screen, tap the + button, and search for osanka. The widget shows your current reminder state at a glance and can serve as a quiet visual cue even between notifications.',
+        'q7':  'What is Live Activity and Dynamic Island support?',
+        'a7':  'On supported iPhones, osanka. can show a Live Activity on your lock screen and in the Dynamic Island when a breathing session is in progress. This lets you follow your breath without keeping the app open. Live Activities require iOS 16.1 or later; Dynamic Island is available on iPhone 14 Pro and newer.',
+        'q8':  'What iOS version does osanka. require?',
+        'a8':  'osanka. requires iOS 17 or later. If you are on an older version of iOS, updating your iPhone to iOS 17 will allow you to install and use the app.',
+        'q9':  'Does osanka. collect any personal data?',
+        'a9':  'osanka. does not collect, store, or share any personal information. All settings remain on your device. For full details, please read our <a href="https://privacy.osanka.app" target="_blank">Privacy Policy</a>.',
+        'q10': 'How do I cancel my Pro subscription?',
+        'a10': 'Subscriptions are managed through Apple. To cancel, open the Settings app on your iPhone, tap your name at the top, then Subscriptions. Find osanka. Pro and tap Cancel Subscription. You will retain access until the end of the current billing period.',
+        'contact-label': 'Contact',
+        'contact-h2':    'Still have a question?',
+        'contact-p':     'If you did not find what you were looking for above, write to us. We read every message and reply as soon as we can.',
+        'privacy-link':  'Privacy Policy',
+      },
+      ru: {
+        'hero-label':     'Поддержка',
+        'hero-h1':        'Чем мы<br><em>можем помочь?</em>',
+        'hero-p':         'Ответы на частые вопросы об osanka. — и возможность написать нам, если нужно что-то большее.',
+        'faq-label':      'Часто задаваемые вопросы',
+        'q1':  'Уведомления не приходят',
+        'a1':  'Сначала убедитесь, что уведомления для osanka. включены в настройках iPhone — перейдите в Настройки → osanka. → Уведомления и проверьте, что переключатель «Разрешить уведомления» включён. Также убедитесь, что активные часы в приложении охватывают текущее время суток. Если у вас включён режим «Не беспокоить» или режим фокусировки, они могут блокировать напоминания.',
+        'q2':  'Как изменить частоту напоминаний?',
+        'a2':  'Откройте приложение и нажмите на значок настроек. Используйте ползунок интервала, чтобы задать частоту напоминаний — от одного раза в минуту до одного раза в 90 минут. Изменения вступают в силу сразу.',
+        'q3':  'Можно ли ограничить время напоминаний?',
+        'a3':  'Да. В настройках есть слайдер активных часов. Перетащите два ползунка, чтобы задать промежуток, в течение которого osanka. может отправлять напоминания. За пределами этого промежутка приложение полностью молчит.',
+        'q4':  'Что такое дыхательная сессия?',
+        'a4':  'Когда приходит напоминание, вы можете начать сеанс дыхания. Мягкая пульсирующая аура расширяется и сужается, задавая темп. Вы можете выбрать 2, 3 или 4 дыхательных цикла — каждый занимает меньше минуты. После последнего цикла сессия закрывается автоматически. Вы также можете отклонить напоминание и пропустить сессию.',
+        'q5':  'Как отложить напоминание?',
+        'a5':  'Потяните уведомление вниз, чтобы развернуть его, затем нажмите «Отложить». Напоминание вернётся через несколько минут — так вы можете закончить текущее дело, не теряя напоминание.',
+        'q6':  'Как работают виджеты?',
+        'a6':  'osanka. предлагает виджет для главного экрана и виджеты для экрана блокировки. Чтобы добавить виджет, нажмите и удерживайте главный экран или экран блокировки, нажмите кнопку +, затем найдите osanka. Виджет показывает текущее состояние напоминаний и служит тихим визуальным напоминанием между уведомлениями.',
+        'q7':  'Что такое Live Activity и поддержка Dynamic Island?',
+        'a7':  'На поддерживаемых iPhone osanka. может отображать Live Activity на экране блокировки и в Dynamic Island во время дыхательной сессии. Это позволяет следить за дыханием, не держа приложение открытым. Live Activities требуют iOS 16.1 или новее; Dynamic Island доступен на iPhone 14 Pro и новее.',
+        'q8':  'Какая версия iOS необходима для osanka.?',
+        'a8':  'osanka. требует iOS 17 или новее. Если у вас более старая версия iOS, обновите iPhone до iOS 17 — после этого приложение можно будет установить.',
+        'q9':  'Собирает ли osanka. персональные данные?',
+        'a9':  'osanka. не собирает, не хранит и не передаёт никакие персональные данные. Все настройки хранятся на вашем устройстве. Подробнее — в нашей <a href="https://privacy.osanka.app" target="_blank">Политике конфиденциальности</a>.',
+        'q10': 'Как отменить подписку Pro?',
+        'a10': 'Подписками управляет Apple. Чтобы отменить подписку, откройте приложение «Настройки» на iPhone, нажмите на своё имя вверху, затем «Подписки». Найдите osanka. Pro и нажмите «Отменить подписку». Доступ сохранится до конца текущего расчётного периода.',
+        'contact-label': 'Контакты',
+        'contact-h2':    'Остался вопрос?',
+        'contact-p':     'Если вы не нашли ответ выше — напишите нам. Мы читаем каждое сообщение и отвечаем как можно скорее.',
+        'privacy-link':  'Политика конфиденциальности',
+      }
+    };
+
+    let lang = 'en';
+
+    function applyLang(l) {
+      lang = l;
+      document.documentElement.lang = l;
+      document.querySelectorAll('[data-i18n]').forEach(el => {
+        const key = el.getAttribute('data-i18n');
+        if (t[l][key] !== undefined) el.innerHTML = t[l][key];
+      });
+      document.querySelectorAll('.lang-btn').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.lang === l);
+      });
+      // Re-expand any open FAQ (max-height needs recalc after innerHTML change)
+      document.querySelectorAll('.faq-q[aria-expanded="true"]').forEach(btn => {
+        const id = btn.getAttribute('aria-controls');
+        const ans = document.getElementById(id);
+        ans.style.maxHeight = ans.scrollHeight + 'px';
+      });
+    }
+
+    // Language buttons
+    document.querySelectorAll('.lang-btn').forEach(btn => {
+      btn.addEventListener('click', () => applyLang(btn.dataset.lang));
+    });
+
+    // ── FAQ ACCORDION ──
+    document.querySelectorAll('.faq-q').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const open = btn.getAttribute('aria-expanded') === 'true';
+        const id = btn.getAttribute('aria-controls');
+        const ans = document.getElementById(id);
+
+        // Close all
+        document.querySelectorAll('.faq-q').forEach(b => {
+          if (b !== btn) {
+            b.setAttribute('aria-expanded', 'false');
+            document.getElementById(b.getAttribute('aria-controls')).style.maxHeight = '0';
+          }
+        });
+
+        if (open) {
+          btn.setAttribute('aria-expanded', 'false');
+          ans.style.maxHeight = '0';
+        } else {
+          btn.setAttribute('aria-expanded', 'true');
+          ans.style.maxHeight = ans.scrollHeight + 'px';
+        }
+      });
+    });
+  </script>
+</body>
+</html>
